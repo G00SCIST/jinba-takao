@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Mt. Jinba → Mt. Takao | Trail Guide</title>
+<meta name="description" content="Jinba-Takao trail traverse guide. 5 summits, 22km, Tokyo Japan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#1a472a;
+  --primary-light:#2d6a3e;
+  --accent:#d4a853;
+  --accent-glow:#f0c96e;
+  --bg:#0a0f0d;
+  --bg2:#111916;
+  --bg3:#1a2420;
+  --card:#162019;
+  --card-border:rgba(212,168,83,.12);
+  --text:#e8e6e1;
+  --text-dim:#8a9489;
+  --text-bright:#fff;
+  --glass:rgba(22,32,25,.65);
+  --glass-border:rgba(212,168,83,.15);
+  --radius:20px;
+  --radius-sm:12px;
+  --shadow:0 20px 60px rgba(0,0,0,.4);
+  --transition:all .4s cubic-bezier(.25,.46,.45,.94);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;border-radius:var(--radius)}
+a{color:var(--accent);text-decoration:none}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--primary-light);border-radius:3px}
+
+/* ========== LOADING SCREEN ========== */
+.loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+.loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{text-align:center}
+.loader-mountain{
+  width:80px;height:80px;margin:0 auto 24px;
+  position:relative;
+}
+.loader-mountain svg{
+  width:100%;height:100%;
+  animation:loaderPulse 1.5s ease-in-out infinite;
+}
+@keyframes loaderPulse{
+  0%,100%{transform:scale(1);opacity:.7}
+  50%{transform:scale(1.1);opacity:1}
+}
+.loader-text{
+  font-size:14px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--accent);font-weight:600;
+}
+.loader-bar{
+  width:200px;height:2px;background:var(--bg3);
+  margin:16px auto 0;border-radius:1px;overflow:hidden;
+}
+.loader-fill{
+  height:100%;background:var(--accent);border-radius:1px;
+  animation:loaderBar 2s ease-in-out forwards;
+}
+@keyframes loaderBar{0%{width:0}100%{width:100%}}
+
+/* ========== LANGUAGE TOGGLE ========== */
+.lang-toggle{
+  position:fixed;top:24px;right:24px;z-index:1000;
+  display:flex;gap:4px;
+  background:var(--glass);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border);
+  border-radius:30px;padding:4px;
+  transition:var(--transition);
+}
+.lang-toggle:hover{border-color:var(--accent);box-shadow:0 0 20px rgba(212,168,83,.15)}
+.lang-btn{
+  padding:8px 16px;border-radius:26px;
+  font-size:13px;font-weight:600;letter-spacing:1px;
+  border:none;cursor:pointer;
+  background:transparent;color:var(--text-dim);
+  transition:var(--transition);
+}
+.lang-btn.active{background:var(--accent);color:var(--bg)}
+.lang-btn:hover:not(.active){color:var(--text)}
+
+/* ========== NAV DOTS ========== */
+.nav-dots{
+  position:fixed;right:24px;top:50%;transform:translateY(-50%);
+  z-index:900;display:flex;flex-direction:column;gap:12px;
+}
+.nav-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);
+  cursor:pointer;transition:var(--transition);position:relative;
+}
+.nav-dot.active{background:var(--accent);border-color:var(--accent);transform:scale(1.3)}
+.nav-dot::after{
+  content:attr(data-label);
+  position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  font-size:11px;white-space:nowrap;color:var(--text-dim);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+  background:var(--glass);padding:4px 10px;border-radius:6px;
+  backdrop-filter:blur(10px);
+}
+.nav-dot:hover::after{opacity:1}
+
+/* ========== HERO ========== */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(45,106,62,.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(212,168,83,.15) 0%, transparent 50%),
+    linear-gradient(180deg, #0a1a0f 0%, #0f1f14 40%, #162019 100%);
+}
+.hero-bg-image{
+  position:absolute;inset:0;
+  background:url('images/hero.png') center/cover no-repeat;
+  opacity:.55;
+  will-change:transform;
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:200px;
+  background:linear-gradient(to top, var(--bg), transparent);
+  z-index:1;
+}
+
+/* Floating particles */
+.particles{position:absolute;inset:0;overflow:hidden;z-index:0}
+.particle{
+  position:absolute;
+  width:3px;height:3px;
+  background:var(--accent);
+  border-radius:50%;
+  opacity:0;
+  animation:particleFloat linear infinite;
+}
+@keyframes particleFloat{
+  0%{transform:translateY(100vh) translateX(0);opacity:0}
+  10%{opacity:.6}
+  90%{opacity:.6}
+  100%{transform:translateY(-10vh) translateX(100px);opacity:0}
+}
+
+/* Mountain silhouette layers */
+.mountain-layers{position:absolute;bottom:0;left:0;right:0;z-index:1}
+.mountain-layer{position:absolute;bottom:0;left:-5%;right:-5%;width:110%}
+
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;padding:0 24px;
+  max-width:900px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(212,168,83,.12);
+  border:1px solid rgba(212,168,83,.25);
+  color:var(--accent);
+  padding:10px 24px;border-radius:50px;
+  font-size:14px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:32px;
+  animation:fadeSlideUp 1s ease .3s both;
+  backdrop-filter:blur(10px);
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px, 10vw, 120px);
+  font-weight:700;line-height:1;
+  color:var(--text-bright);
+  margin-bottom:24px;
+  animation:fadeSlideUp 1s ease .5s both;
+}
+.hero-title .arrow{
+  display:inline-block;
+  color:var(--accent);
+  animation:arrowPulse 2s ease-in-out infinite;
+}
+@keyframes arrowPulse{
+  0%,100%{transform:translateX(0);opacity:.7}
+  50%{transform:translateX(8px);opacity:1}
+}
+.hero-sub{
+  font-size:clamp(16px, 3vw, 22px);
+  color:var(--text-dim);font-weight:300;
+  letter-spacing:2px;
+  margin-bottom:40px;
+  animation:fadeSlideUp 1s ease .7s both;
+}
+.hero-stats-row{
+  display:flex;justify-content:center;gap:32px;flex-wrap:wrap;
+  animation:fadeSlideUp 1s ease .9s both;
+}
+.hero-stat{
+  text-align:center;
+  padding:16px 24px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-sm);
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+  min-width:120px;
+  transition:var(--transition);
+}
+.hero-stat:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+  box-shadow:0 8px 30px rgba(212,168,83,.15);
+}
+.hero-stat-val{font-size:24px;font-weight:800;color:var(--accent)}
+.hero-stat-lbl{font-size:12px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* FIXED: Scroll indicator perfectly centered */
+.hero-scroll{
+  position:absolute;bottom:40px;
+  left:0;right:0;
+  display:flex;justify-content:center;
+  z-index:3;
+  animation:fadeSlideUp 1s ease 1.2s both;
+}
+.scroll-indicator{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  cursor:pointer;
+}
+.scroll-indicator span{
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--text-dim);
+}
+.scroll-line{
+  width:1px;height:40px;
+  background:linear-gradient(to bottom, var(--accent), transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%,100%{transform:scaleY(1);opacity:.5}
+  50%{transform:scaleY(.5);opacity:1}
+}
+
+/* ========== FLOATING LEAVES ========== */
+.leaves-container{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  overflow:hidden;
+}
+.leaf{
+  position:absolute;
+  opacity:0;
+  animation:leafFall linear infinite;
+}
+.leaf svg{width:100%;height:100%}
+@keyframes leafFall{
+  0%{transform:translateY(-5vh) rotate(0deg) translateX(0);opacity:0}
+  5%{opacity:.3}
+  50%{transform:translateY(50vh) rotate(180deg) translateX(80px);opacity:.25}
+  95%{opacity:.15}
+  100%{transform:translateY(105vh) rotate(360deg) translateX(-20px);opacity:0}
+}
+
+/* ========== AMBIENT ORBS ========== */
+.ambient-orb{
+  position:absolute;border-radius:50%;
+  filter:blur(80px);pointer-events:none;
+  animation:orbFloat 12s ease-in-out infinite alternate;
+  z-index:0;
+}
+@keyframes orbFloat{
+  0%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(30px,-20px) scale(1.1)}
+  66%{transform:translate(-20px,30px) scale(.9)}
+  100%{transform:translate(10px,-10px) scale(1.05)}
+}
+
+/* ========== SECTION COMMON ========== */
+.section{padding:120px 24px;max-width:1100px;margin:0 auto;position:relative}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:16px;
+}
+.section-label::before{
+  content:'';width:30px;height:1px;background:var(--accent);
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px, 5vw, 56px);
+  font-weight:700;color:var(--text-bright);
+  line-height:1.15;margin-bottom:48px;
+}
+.section-title em{
+  color:var(--accent);font-style:italic;
+}
+
+/* ========== SECTION DIVIDERS ========== */
+.section-divider{
+  position:relative;height:120px;overflow:hidden;
+}
+.section-divider svg{
+  position:absolute;bottom:0;width:100%;height:100%;
+}
+
+/* ========== REVEAL ANIMATIONS ========== */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:all .8s cubic-bezier(.25,.46,.45,.94)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(60px);transition:all .8s cubic-bezier(.25,.46,.45,.94)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.85);transition:all .8s cubic-bezier(.25,.46,.45,.94)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+
+/* Stagger delays */
+.delay-1{transition-delay:.1s}
+.delay-2{transition-delay:.2s}
+.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}
+.delay-5{transition-delay:.5s}
+.delay-6{transition-delay:.6s}
+
+/* ========== ROUTE SECTION ========== */
+.route-section{
+  padding:120px 0;
+  position:relative;overflow:hidden;
+}
+/* Blurred trail background */
+.route-bg{
+  position:absolute;inset:0;
+  background:url('images/trail.png') center/cover no-repeat;
+  opacity:.06;filter:blur(30px) saturate(1.5);
+  transform:scale(1.1);
+}
+.route-bg-gradient{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, var(--bg) 0%, rgba(17,25,22,.85) 15%, rgba(17,25,22,.85) 85%, var(--bg) 100%);
+}
+.route-inner{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* 3D Card — FIXED: no transform on inner SVG elements */
+.card-3d{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:transform .4s cubic-bezier(.25,.46,.45,.94), border-color .4s ease, box-shadow .4s ease;
+  will-change:transform;
+}
+.card-3d:hover{
+  border-color:rgba(212,168,83,.3);
+  box-shadow:0 30px 80px rgba(0,0,0,.5), 0 0 40px rgba(212,168,83,.08);
+}
+/* Keep inner content flat to prevent SVG glitches */
+.card-3d > *{
+  transform-style:flat;
+}
+
+/* Elevation profile */
+.elevation-wrap{
+  padding:40px;position:relative;
+  background:linear-gradient(135deg, rgba(45,106,62,.08), transparent);
+}
+.elevation-svg{width:100%;height:auto;display:block}
+.elevation-path{
+  stroke:var(--accent);stroke-width:3;fill:none;
+  stroke-dasharray:1000;stroke-dashoffset:1000;
+  transition:stroke-dashoffset 3s ease;
+  filter:drop-shadow(0 0 8px rgba(212,168,83,.4));
+}
+.elevation-path.animate{stroke-dashoffset:0}
+.elevation-fill{
+  opacity:0;
+  transition:opacity 1.5s ease 1s;
+}
+.elevation-fill.animate{opacity:1}
+.elevation-dot{
+  fill:var(--accent);
+  opacity:0;
+  transition:all .5s cubic-bezier(.34,1.56,.64,1);
+}
+.elevation-dot.animate{opacity:1}
+.elevation-dot:hover{filter:drop-shadow(0 0 12px rgba(212,168,83,.8))}
+.elevation-label{
+  font-size:11px;fill:var(--text-dim);font-weight:500;
+  opacity:0;transition:opacity .5s ease;
+}
+.elevation-label.animate{opacity:1}
+.elevation-summit-label{
+  font-size:12px;fill:var(--accent);font-weight:700;
+  opacity:0;transition:opacity .5s ease;
+}
+.elevation-summit-label.animate{opacity:1}
+
+/* Route stats grid */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--card-border);
+}
+.stat-item{
+  padding:28px 24px;text-align:center;
+  border-right:1px solid var(--card-border);
+  transition:var(--transition);position:relative;overflow:hidden;
+}
+.stat-item:last-child{border-right:none}
+.stat-item::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg, rgba(212,168,83,.05), transparent);
+  opacity:0;transition:opacity .3s;
+}
+.stat-item:hover::before{opacity:1}
+.stat-item:hover{background:rgba(212,168,83,.03)}
+.stat-icon{font-size:28px;margin-bottom:8px}
+.stat-value{font-size:22px;font-weight:800;color:var(--text-bright)}
+.stat-label{font-size:12px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* Trail image in route */
+.trail-image-wrap{
+  margin-top:48px;border-radius:var(--radius);
+  overflow:hidden;position:relative;
+  aspect-ratio:21/9;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--bg2) 100%);
+}
+.trail-image-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 6s ease;border-radius:0;
+}
+.trail-image-wrap:hover img{transform:scale(1.05)}
+.trail-image-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(10,15,13,.4), transparent 50%);
+  pointer-events:none;
+}
+
+/* Transport image */
+.transport-image{
+  margin-top:32px;border-radius:var(--radius);
+  overflow:hidden;position:relative;
+  aspect-ratio:16/7;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--bg2) 100%);
+}
+.transport-image img{
+  width:100%;height:100%;object-fit:cover;border-radius:0;
+  transition:transform 5s ease;
+}
+.transport-image:hover img{transform:scale(1.04)}
+.transport-image-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(10,15,13,.5), transparent 50%);
+  pointer-events:none;
+}
+
+/* Onsen full image */
+.onsen-image{
+  border-radius:var(--radius);overflow:hidden;
+  position:relative;margin-top:24px;
+  aspect-ratio:16/9;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--bg2) 100%);
+}
+.onsen-image img{
+  width:100%;height:100%;object-fit:cover;border-radius:0;
+  transition:transform 5s ease;
+}
+.onsen-image:hover img{transform:scale(1.04)}
+.onsen-image-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(10,15,13,.4), transparent 50%);
+  pointer-events:none;
+}
+
+/* ========== TRANSPORT SECTION ========== */
+.transport-wrap{position:relative;overflow:hidden}
+.transport-wrap .ambient-orb.orb-1{
+  width:300px;height:300px;
+  background:rgba(45,106,62,.15);
+  top:-50px;right:-100px;
+  animation-delay:0s;
+}
+.transport-wrap .ambient-orb.orb-2{
+  width:200px;height:200px;
+  background:rgba(212,168,83,.08);
+  bottom:-50px;left:-80px;
+  animation-delay:-4s;
+}
+.transport-section{position:relative}
+.transport-card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:40px;
+  position:relative;overflow:hidden;
+}
+.transport-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg, var(--primary-light), var(--accent), var(--primary-light));
+}
+.t-step{
+  display:flex;gap:20px;padding:20px 0;
+  position:relative;
+}
+.t-step:not(:last-child)::after{
+  content:'';position:absolute;
+  left:23px;top:56px;bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom, var(--accent), var(--card-border));
+}
+.t-icon{
+  width:48px;height:48px;flex-shrink:0;
+  background:rgba(212,168,83,.1);
+  border:1px solid rgba(212,168,83,.2);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  transition:var(--transition);
+  position:relative;z-index:1;
+}
+.t-step:hover .t-icon{
+  background:rgba(212,168,83,.2);
+  box-shadow:0 0 20px rgba(212,168,83,.2);
+  transform:scale(1.1);
+}
+.t-main{font-size:17px;font-weight:600;color:var(--text-bright);margin-bottom:4px}
+.t-sub{font-size:14px;color:var(--text-dim);line-height:1.5}
+.t-highlight{
+  background:rgba(212,168,83,.08);
+  border:1px solid rgba(212,168,83,.15);
+  border-radius:var(--radius-sm);
+  padding:4px 12px;display:inline-block;
+  font-size:13px;color:var(--accent);font-weight:600;
+  margin-top:6px;
+}
+
+/* ========== TIMELINE SECTION ========== */
+.timeline-wrap{position:relative;overflow:hidden}
+.timeline-wrap .ambient-orb.orb-1{
+  width:250px;height:250px;
+  background:rgba(45,106,62,.12);
+  top:20%;left:-80px;
+  animation-delay:-2s;
+}
+.timeline-wrap .ambient-orb.orb-2{
+  width:200px;height:200px;
+  background:rgba(212,168,83,.06);
+  bottom:10%;right:-60px;
+  animation-delay:-6s;
+}
+.timeline-section{position:relative}
+
+.timeline{position:relative;padding-left:48px}
+.timeline::before{
+  content:'';position:absolute;left:18px;top:0;bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom, var(--accent), var(--primary-light), var(--card-border));
+}
+.tl-item{
+  position:relative;padding:0 0 48px;
+}
+.tl-dot{
+  position:absolute;left:-38px;top:4px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--bg);
+  border:3px solid var(--accent);
+  z-index:2;transition:var(--transition);
+}
+.tl-item:hover .tl-dot{
+  background:var(--accent);
+  box-shadow:0 0 20px rgba(212,168,83,.5);
+}
+.tl-item.summit .tl-dot{
+  width:20px;height:20px;left:-40px;top:2px;
+  background:var(--accent);
+  border-color:var(--accent-glow);
+  box-shadow:0 0 15px rgba(212,168,83,.4);
+}
+.tl-time{
+  font-size:13px;font-weight:700;color:var(--accent);
+  letter-spacing:1px;margin-bottom:6px;
+}
+.tl-title{font-size:18px;font-weight:700;color:var(--text-bright);margin-bottom:6px}
+.tl-desc{font-size:14px;color:var(--text-dim);line-height:1.6}
+.tl-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:8px;padding:6px 14px;
+  background:rgba(212,168,83,.08);
+  border:1px solid rgba(212,168,83,.15);
+  border-radius:20px;
+  font-size:12px;font-weight:600;color:var(--accent);
+}
+
+/* Timeline image card */
+.tl-image{
+  margin-top:16px;border-radius:var(--radius-sm);
+  overflow:hidden;position:relative;
+  max-width:600px;
+  aspect-ratio:16/10;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--bg2) 100%);
+}
+.tl-image img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 4s ease}
+.tl-image:hover img{transform:scale(1.06)}
+
+/* ========== BOAR EASTER EGGS ========== */
+.boar{
+  position:absolute;z-index:10;pointer-events:none;
+  opacity:0;
+}
+/* Boar that runs across */
+.boar-runner{
+  width:60px;height:40px;
+  bottom:40px;
+  transition:none;
+}
+.boar-runner.run{
+  animation:boarRun 3s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes boarRun{
+  0%{left:-80px;opacity:0;transform:scaleX(1)}
+  5%{opacity:1}
+  48%{transform:scaleX(1)}
+  50%{transform:scaleX(1) translateY(-15px)}
+  52%{transform:scaleX(1) translateY(0)}
+  90%{opacity:1}
+  100%{left:calc(100% + 80px);opacity:0;transform:scaleX(1)}
+}
+
+/* Boar that peeks from side */
+.boar-peeker{
+  width:50px;height:35px;
+  right:-50px;
+  transition:right .6s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+}
+.boar-peeker.peek{
+  right:-15px;
+  opacity:1;
+}
+.boar-peeker.hide{
+  right:-50px;
+  opacity:0;
+  transition:right .4s ease-in, opacity .3s;
+}
+
+/* Hidden boar (easter egg to find) */
+.boar-hidden{
+  width:25px;height:18px;
+  opacity:.08;
+  cursor:pointer;
+  pointer-events:auto;
+  transition:opacity .3s, transform .3s;
+}
+.boar-hidden:hover{
+  opacity:.8;
+  transform:scale(1.3);
+}
+.boar-hidden.found{
+  opacity:1;
+  animation:boarFound .5s ease;
+}
+@keyframes boarFound{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.5) rotate(10deg)}
+  100%{transform:scale(1.2)}
+}
+
+/* ========== MONKEY SECTION ========== */
+.monkey-section{
+  background:var(--bg2);padding:120px 0;
+  position:relative;overflow:hidden;
+}
+.monkey-section .ambient-orb{
+  width:350px;height:350px;
+  background:rgba(212,168,83,.06);
+  top:-80px;right:-100px;
+  animation-delay:-3s;
+}
+.monkey-inner{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.monkey-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  align-items:center;
+}
+.monkey-image{
+  border-radius:var(--radius);overflow:hidden;
+  aspect-ratio:4/3;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--bg2) 100%);
+  position:relative;
+}
+.monkey-image img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 5s ease}
+.monkey-image:hover img{transform:scale(1.05)}
+.monkey-info{padding:20px 0}
+.monkey-card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:32px;margin-top:24px;
+  transition:var(--transition);
+}
+.monkey-card:hover{
+  border-color:rgba(212,168,83,.3);
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+.monkey-detail{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.monkey-detail:last-child{border:none}
+.monkey-detail-icon{font-size:20px;width:32px;text-align:center}
+.monkey-detail-text{font-size:15px;color:var(--text)}
+.monkey-detail-text strong{color:var(--text-bright)}
+
+/* ========== TIPS SECTION ========== */
+.tips-wrap{position:relative;overflow:hidden}
+.tips-wrap .ambient-orb.orb-1{
+  width:280px;height:280px;
+  background:rgba(45,106,62,.1);
+  top:10%;right:-80px;
+  animation-delay:-5s;
+}
+.tips-wrap .ambient-orb.orb-2{
+  width:220px;height:220px;
+  background:rgba(212,168,83,.06);
+  bottom:5%;left:-60px;
+  animation-delay:-8s;
+}
+.tips-grid{
+  display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:24px;
+}
+.tip-card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:32px;
+  transition:var(--transition);
+  position:relative;overflow:hidden;
+}
+.tip-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:100%;height:3px;
+  background:linear-gradient(90deg, var(--accent), transparent);
+  opacity:0;transition:opacity .3s;
+}
+.tip-card:hover{
+  border-color:rgba(212,168,83,.25);
+  transform:translateY(-6px);
+  box-shadow:var(--shadow);
+}
+.tip-card:hover::before{opacity:1}
+.tip-icon{
+  width:56px;height:56px;
+  background:rgba(212,168,83,.1);
+  border:1px solid rgba(212,168,83,.15);
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:20px;
+  transition:var(--transition);
+}
+.tip-card:hover .tip-icon{
+  background:rgba(212,168,83,.18);
+  transform:scale(1.08) rotate(3deg);
+}
+.tip-title{font-size:17px;font-weight:700;color:var(--text-bright);margin-bottom:8px}
+.tip-text{font-size:14px;color:var(--text-dim);line-height:1.7}
+
+/* ========== FINISH SECTION ========== */
+.finish-section{
+  background:var(--bg2);padding:120px 0;
+  position:relative;overflow:hidden;
+}
+.finish-section .ambient-orb{
+  width:300px;height:300px;
+  background:rgba(212,168,83,.05);
+  bottom:-80px;left:50%;transform:translateX(-50%);
+  animation-delay:-7s;
+}
+.finish-inner{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+.finish-timeline{position:relative;padding-left:48px;margin-bottom:60px}
+.finish-timeline::before{
+  content:'';position:absolute;left:18px;top:0;bottom:0;
+  width:2px;background:linear-gradient(to bottom, var(--primary-light), var(--card-border));
+}
+
+/* Onsen card */
+.onsen-card{
+  background:linear-gradient(135deg, rgba(212,168,83,.06), var(--card));
+  border:1px solid rgba(212,168,83,.2);
+  border-radius:var(--radius);
+  padding:32px;margin-top:16px;
+  display:flex;gap:24px;align-items:center;
+  transition:var(--transition);
+}
+.onsen-card:hover{
+  border-color:var(--accent);
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(212,168,83,.15);
+}
+.onsen-icon{font-size:48px;flex-shrink:0}
+.onsen-info h4{font-size:18px;font-weight:700;color:var(--text-bright);margin-bottom:4px}
+.onsen-info p{font-size:14px;color:var(--text-dim)}
+
+/* Last train */
+.last-train{
+  background:var(--card);
+  border:1px solid rgba(255,50,50,.15);
+  border-radius:var(--radius);
+  padding:32px;text-align:center;
+  position:relative;overflow:hidden;
+  margin-bottom:60px;
+}
+.last-train::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg, #ff4444, #ff6b6b, #ff4444);
+}
+.lt-label{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#ff6b6b;font-weight:700;margin-bottom:8px}
+.lt-time{font-size:48px;font-weight:900;color:var(--text-bright);letter-spacing:2px}
+.lt-sub{font-size:14px;color:var(--text-dim);margin-top:8px}
+
+/* Finale CTA */
+.finale{
+  text-align:center;padding:80px 24px;
+  position:relative;
+}
+.finale-icon{
+  font-size:64px;margin-bottom:24px;
+  animation:finaleFloat 3s ease-in-out infinite;
+}
+@keyframes finaleFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+.finale-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px, 5vw, 48px);
+  font-weight:700;color:var(--text-bright);
+  margin-bottom:12px;
+}
+.finale-sub{
+  font-size:18px;color:var(--text-dim);font-weight:300;
+}
+.finale-line{
+  width:60px;height:2px;background:var(--accent);
+  margin:24px auto 0;border-radius:1px;
+}
+
+/* ========== FOOTER ========== */
+.footer{
+  padding:40px 24px;text-align:center;
+  border-top:1px solid var(--card-border);
+}
+.footer p{font-size:13px;color:var(--text-dim);letter-spacing:1px}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes shimmer{
+  0%{background-position:-200% 0}
+  100%{background-position:200% 0}
+}
+
+/* Glowing border animation */
+.glow-border{position:relative}
+.glow-border::after{
+  content:'';position:absolute;inset:-1px;
+  border-radius:inherit;
+  background:linear-gradient(45deg, transparent 30%, rgba(212,168,83,.3) 50%, transparent 70%);
+  background-size:200% 200%;
+  animation:shimmer 4s linear infinite;
+  z-index:-1;
+  opacity:0;transition:opacity .3s;
+}
+.glow-border:hover::after{opacity:1}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+  .section{padding:80px 20px}
+  .route-section,.monkey-section,.finish-section{padding:80px 0}
+  .route-inner,.monkey-inner,.finish-inner{padding:0 20px}
+
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-item:nth-child(2){border-right:none}
+
+  .monkey-grid{grid-template-columns:1fr;gap:24px}
+
+  .hero-stats-row{gap:12px}
+  .hero-stat{min-width:90px;padding:12px 16px}
+  .hero-stat-val{font-size:20px}
+
+  .tips-grid{grid-template-columns:1fr}
+
+  .nav-dots{display:none}
+
+  .lang-toggle{top:16px;right:16px}
+  .lang-btn{padding:6px 12px;font-size:12px}
+
+  .elevation-wrap{padding:24px 16px}
+
+  .transport-card{padding:24px}
+
+  .timeline{padding-left:40px}
+  .timeline::before{left:14px}
+  .tl-dot{left:-34px}
+  .tl-item.summit .tl-dot{left:-36px}
+
+  .onsen-card{flex-direction:column;text-align:center}
+
+  .lt-time{font-size:36px}
+
+  .tl-image{max-width:100%}
+
+  .boar-runner{width:45px;height:30px;bottom:20px}
+  .boar-peeker{width:35px;height:25px}
+
+  .leaves-container{display:none}
+
+  /* Mobile scroll-zoom images */
+  .scroll-zoom{overflow:hidden;border-radius:var(--radius-sm)}
+  .scroll-zoom img{
+    will-change:transform;
+    transition:none;
+    transform:scale(1.15);
+  }
+}
+
+@media(max-width:480px){
+  .hero-title{font-size:clamp(36px, 12vw, 64px)}
+  .hero-stats-row{flex-direction:column;align-items:center;gap:10px}
+  .hero-stat{width:100%;max-width:200px}
+  .stats-grid{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:1px solid var(--card-border)}
+  .stat-item:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-mountain">
+      <svg viewBox="0 0 80 80" fill="none">
+        <path d="M10 65 L25 30 L40 50 L55 20 L70 65Z" stroke="#d4a853" stroke-width="2" fill="rgba(212,168,83,.1)"/>
+        <circle cx="55" cy="20" r="3" fill="#d4a853"/>
+      </svg>
+    </div>
+    <div class="loader-text" data-ru="Загрузка" data-en="Loading">Загрузка</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- FLOATING LEAVES (background decor) -->
+<div class="leaves-container" id="leavesContainer"></div>
+
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">RU</button>
+  <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" id="navDots">
+  <div class="nav-dot active" data-section="hero" data-label="Top" onclick="scrollToSection('hero')"></div>
+  <div class="nav-dot" data-section="route" data-label="Route" onclick="scrollToSection('route')"></div>
+  <div class="nav-dot" data-section="transport" data-label="Transport" onclick="scrollToSection('transport')"></div>
+  <div class="nav-dot" data-section="morning" data-label="Morning" onclick="scrollToSection('morning')"></div>
+  <div class="nav-dot" data-section="afternoon" data-label="Afternoon" onclick="scrollToSection('afternoon')"></div>
+  <div class="nav-dot" data-section="monkey" data-label="Monkey Park" onclick="scrollToSection('monkey')"></div>
+  <div class="nav-dot" data-section="tips" data-label="Tips" onclick="scrollToSection('tips')"></div>
+  <div class="nav-dot" data-section="finish" data-label="Finish" onclick="scrollToSection('finish')"></div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-image"></div>
+  </div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Mountain silhouettes -->
+  <div class="mountain-layers">
+    <svg class="mountain-layer" viewBox="0 0 1440 320" style="opacity:.12" preserveAspectRatio="none">
+      <path fill="#2d6a3e" d="M0,224L60,218.7C120,213,240,203,360,186.7C480,171,600,149,720,160C840,171,960,213,1080,213.3C1200,213,1320,171,1380,149.3L1440,128L1440,320L0,320Z"/>
+    </svg>
+    <svg class="mountain-layer" viewBox="0 0 1440 320" style="opacity:.08;bottom:-10px" preserveAspectRatio="none">
+      <path fill="#1a472a" d="M0,256L48,261.3C96,267,192,277,288,266.7C384,256,480,224,576,213.3C672,203,768,213,864,229.3C960,245,1056,267,1152,266.7C1248,267,1344,245,1392,234.7L1440,224L1440,320L0,320Z"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span data-ru="🗓️ Поход в субботу" data-en="🗓️ Saturday Hike">🗓️ Поход в субботу</span>
+    </div>
+    <h1 class="hero-title">
+      Mt. Jinba<br><span class="arrow">→</span> Mt. Takao
+    </h1>
+    <p class="hero-sub">
+      <span data-ru="Траверс 5 вершин · Токио, Япония" data-en="5 Summit Traverse · Tokyo, Japan">Траверс 5 вершин · Токио, Япония</span>
+    </p>
+    <div class="hero-stats-row">
+      <div class="hero-stat">
+        <div class="hero-stat-val">~22 <span style="font-size:14px">km</span></div>
+        <div class="hero-stat-lbl" data-ru="Дистанция" data-en="Distance">Дистанция</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">+1435 <span style="font-size:14px">m</span></div>
+        <div class="hero-stat-lbl" data-ru="Набор высоты" data-en="Elevation Gain">Набор высоты</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">7-8 <span style="font-size:14px" data-ru="ч" data-en="h">ч</span></div>
+        <div class="hero-stat-lbl" data-ru="Время в пути" data-en="Duration">Время в пути</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val" style="font-size:16px" data-ru="Средняя" data-en="Moderate">Средняя</div>
+        <div class="hero-stat-lbl" data-ru="Сложность" data-en="Difficulty">Сложность</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-indicator" onclick="scrollToSection('route')">
+      <span data-ru="Листай вниз" data-en="Scroll down">Листай вниз</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ROUTE ==================== -->
+<section class="route-section" id="route">
+  <div class="route-bg"></div>
+  <div class="route-bg-gradient"></div>
+  <div class="route-inner">
+    <div class="reveal">
+      <div class="section-label"><span data-ru="Маршрут" data-en="Route">Маршрут</span></div>
+      <div class="section-title">
+        <span data-ru="5 вершин<br><em>одним взглядом</em>" data-en="5 Summits<br><em>at a Glance</em>">5 вершин<br><em>одним взглядом</em></span>
+      </div>
+    </div>
+
+    <div class="card-3d reveal delay-1" id="elevationCard">
+      <div class="elevation-wrap">
+        <svg class="elevation-svg" viewBox="0 0 900 280" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(212,168,83,.2)"/>
+              <stop offset="100%" stop-color="rgba(212,168,83,0)"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid -->
+          <line x1="50" y1="240" x2="850" y2="240" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+          <line x1="50" y1="180" x2="850" y2="180" stroke="rgba(255,255,255,.04)" stroke-width="1" stroke-dasharray="4"/>
+          <line x1="50" y1="120" x2="850" y2="120" stroke="rgba(255,255,255,.04)" stroke-width="1" stroke-dasharray="4"/>
+          <line x1="50" y1="60" x2="850" y2="60" stroke="rgba(255,255,255,.04)" stroke-width="1" stroke-dasharray="4"/>
+          <!-- Altitude labels -->
+          <text x="40" y="244" text-anchor="end" class="elevation-label animate" style="font-size:10px;fill:rgba(255,255,255,.2)">300m</text>
+          <text x="40" y="184" text-anchor="end" class="elevation-label animate" style="font-size:10px;fill:rgba(255,255,255,.2)">500m</text>
+          <text x="40" y="124" text-anchor="end" class="elevation-label animate" style="font-size:10px;fill:rgba(255,255,255,.2)">700m</text>
+          <text x="40" y="64" text-anchor="end" class="elevation-label animate" style="font-size:10px;fill:rgba(255,255,255,.2)">900m</text>
+          <!-- Filled area (rendered BEFORE path so path is on top) -->
+          <path class="elevation-fill" id="elevFill" fill="url(#elevGrad)" d="M80,220 C120,220 140,200 180,170 C200,150 220,80 260,55 C280,65 300,85 340,90 C370,93 400,120 440,105 C460,95 470,85 510,78 C540,72 560,100 600,115 C640,130 660,110 700,95 C730,83 750,110 790,140 C810,160 830,220 850,220 L850,240 L80,240 Z"/>
+          <!-- Path -->
+          <path class="elevation-path" id="elevPath" d="M80,220 C120,220 140,200 180,170 C200,150 220,80 260,55 C280,65 300,85 340,90 C370,93 400,120 440,105 C460,95 470,85 510,78 C540,72 560,100 600,115 C640,130 660,110 700,95 C730,83 750,110 790,140 C810,160 830,220 850,220"/>
+          <!-- Summit dots -->
+          <circle class="elevation-dot" cx="260" cy="55" r="7" data-delay="0.6"/>
+          <circle class="elevation-dot" cx="440" cy="105" r="5" data-delay="1.0"/>
+          <circle class="elevation-dot" cx="510" cy="78" r="5" data-delay="1.3"/>
+          <circle class="elevation-dot" cx="700" cy="95" r="6" data-delay="1.6"/>
+          <circle class="elevation-dot" cx="790" cy="140" r="5" data-delay="1.9"/>
+          <!-- Summit labels -->
+          <text class="elevation-summit-label" x="260" y="38" text-anchor="middle" data-delay="0.8">Mt. Jinba 857m</text>
+          <text class="elevation-label" x="440" y="95" text-anchor="middle" data-delay="1.2">Kagenobu 727m</text>
+          <text class="elevation-label" x="510" y="62" text-anchor="middle" data-delay="1.5">Kobotoke 670m</text>
+          <text class="elevation-summit-label" x="700" y="80" text-anchor="middle" data-delay="1.8">Mt. Takao 599m</text>
+          <text class="elevation-label" x="790" y="130" text-anchor="middle" data-delay="2.1">🐒</text>
+        </svg>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item reveal delay-2">
+          <div class="stat-icon">📏</div>
+          <div class="stat-value">~22 <span style="font-size:14px">km</span></div>
+          <div class="stat-label" data-ru="Дистанция" data-en="Distance">Дистанция</div>
+        </div>
+        <div class="stat-item reveal delay-3">
+          <div class="stat-icon">⛰️</div>
+          <div class="stat-value">+1 435 <span style="font-size:14px">m</span></div>
+          <div class="stat-label" data-ru="Набор высоты" data-en="Elevation">Набор высоты</div>
+        </div>
+        <div class="stat-item reveal delay-4">
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-value">7–8 <span style="font-size:14px" data-ru="ч" data-en="h">ч</span></div>
+          <div class="stat-label" data-ru="Время в пути" data-en="Duration">Время в пути</div>
+        </div>
+        <div class="stat-item reveal delay-5">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" data-ru="Средняя" data-en="Moderate">Средняя</div>
+          <div class="stat-label" data-ru="Сложность" data-en="Difficulty">Сложность</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trail-image-wrap reveal delay-2 scroll-zoom">
+      <img src="images/trail.png" alt="Trail">
+      <div class="trail-image-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRANSPORT ==================== -->
+<div class="transport-wrap">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <section class="section timeline-section" id="transport">
+    <div class="reveal">
+      <div class="section-label"><span data-ru="Транспорт" data-en="Transport">Транспорт</span></div>
+      <div class="section-title">
+        <span data-ru="Как добраться<br><em>из Токио</em>" data-en="Getting There<br><em>from Tokyo</em>">Как добраться<br><em>из Токио</em></span>
+      </div>
+    </div>
+
+    <div class="transport-card reveal delay-1">
+      <div class="t-step reveal delay-1">
+        <div class="t-icon">🏠</div>
+        <div>
+          <div class="t-main"><span data-ru="07:00 — Выезд из дома" data-en="07:00 — Leave Home">07:00 — Выезд из дома</span></div>
+          <div class="t-sub"><span data-ru="Берите наличные! Чайные домики принимают только cash." data-en="Bring cash! Tea houses only accept cash.">Берите наличные! Чайные домики принимают только cash.</span></div>
+          <div class="t-highlight" data-ru="💴 Только наличные" data-en="💴 Cash Only">💴 Только наличные</div>
+        </div>
+      </div>
+      <div class="t-step reveal delay-2">
+        <div class="t-icon">🚆</div>
+        <div>
+          <div class="t-main">Shinjuku → Takao Station</div>
+          <div class="t-sub">JR Chuo Express · ~50 <span data-ru="мин" data-en="min">мин</span> · &yen;680</div>
+        </div>
+      </div>
+      <div class="t-step reveal delay-3">
+        <div class="t-icon">🚌</div>
+        <div>
+          <div class="t-main"><span data-ru="Автобус №32 → Jinba Kogen Shita" data-en="Bus #32 → Jinba Kogen Shita">Автобус №32 → Jinba Kogen Shita</span></div>
+          <div class="t-sub"><span data-ru="Северный выход Takao Station · 40 мин · &yen;640" data-en="North Exit, Takao Station · 40 min · &yen;640">Северный выход Takao Station · 40 мин · &yen;640</span></div>
+          <div class="t-highlight" data-ru="🚏 Северный выход!" data-en="🚏 North Exit!">🚏 Северный выход!</div>
+        </div>
+      </div>
+      <div class="t-step reveal delay-4">
+        <div class="t-icon">🥾</div>
+        <div>
+          <div class="t-main"><span data-ru="09:05 — Старт похода!" data-en="09:05 — Start Hiking!">09:05 — Старт похода!</span></div>
+          <div class="t-sub"><span data-ru="1.5 км по дороге до начала горной тропы (~20 мин)" data-en="1.5 km road walk to trailhead (~20 min)">1.5 км по дороге до начала горной тропы (~20 мин)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transport-image reveal delay-3 scroll-zoom">
+      <img src="images/transport.png" alt="Transport">
+      <div class="transport-image-overlay"></div>
+    </div>
+
+    <!-- BOAR RUNNER: runs across when you scroll to transport -->
+    <div class="boar boar-runner" id="boarRunner1">
+      <svg viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="28" cy="24" rx="20" ry="12" fill="#5a4a3a"/>
+        <ellipse cx="28" cy="24" rx="18" ry="10" fill="#6b5b4b"/>
+        <circle cx="12" cy="20" r="5" fill="#5a4a3a"/>
+        <ellipse cx="9" cy="19" rx="3" ry="2" fill="#8a7a6a"/>
+        <circle cx="10" cy="18" r="1" fill="#222"/>
+        <ellipse cx="6" cy="20" rx="2" ry="1.5" fill="#c4956a"/>
+        <path d="M14 14 L12 10" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16 14 L17 10" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="48" cy="24" rx="3" ry="1" fill="#5a4a3a"/>
+        <line x1="48" y1="24" x2="52" y2="22" stroke="#5a4a3a" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="18" y="32" width="3" height="6" rx="1" fill="#4a3a2a"/>
+        <rect x="30" y="32" width="3" height="6" rx="1" fill="#4a3a2a"/>
+        <rect x="24" y="33" width="3" height="5" rx="1" fill="#4a3a2a"/>
+        <rect x="36" y="33" width="3" height="5" rx="1" fill="#4a3a2a"/>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== MORNING ==================== -->
+<div class="timeline-wrap">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <section class="section timeline-section" id="morning">
+    <div class="reveal">
+      <div class="section-label"><span data-ru="Утро" data-en="Morning">Утро</span></div>
+      <div class="section-title">
+        <span data-ru="Восхождение<br><em>07:00 — 12:45</em>" data-en="The Ascent<br><em>07:00 — 12:45</em>">Восхождение<br><em>07:00 — 12:45</em></span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">07:00</div>
+        <div class="tl-title"><span data-ru="🏠 Выезд из дома" data-en="🏠 Leave Home">🏠 Выезд из дома</span></div>
+        <div class="tl-desc"><span data-ru="Берите наличные, воду 1.5 л, треккинговую обувь" data-en="Bring cash, 1.5L water, trekking shoes">Берите наличные, воду 1.5 л, треккинговую обувь</span></div>
+      </div>
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">07:30</div>
+        <div class="tl-title">🚆 Shinjuku → Takao</div>
+        <div class="tl-desc">JR Chuo Express · ~50 <span data-ru="мин" data-en="min">мин</span> · &yen;680</div>
+      </div>
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">08:20</div>
+        <div class="tl-title"><span data-ru="🚌 Автобус №32 → Jinba Kogen Shita" data-en="🚌 Bus #32 → Jinba Kogen Shita">🚌 Автобус №32 → Jinba Kogen Shita</span></div>
+        <div class="tl-desc"><span data-ru="Северный выход Takao Station · 40 мин · &yen;640" data-en="North exit Takao Station · 40 min · &yen;640">Северный выход Takao Station · 40 мин · &yen;640</span></div>
+      </div>
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">09:05</div>
+        <div class="tl-title"><span data-ru="🥾 Старт! 1.5 км по дороге к тропе" data-en="🥾 Start! 1.5 km road walk to trail">🥾 Старт! 1.5 км по дороге к тропе</span></div>
+        <div class="tl-desc"><span data-ru="~20 мин пешком до начала горной тропы" data-en="~20 min walk to mountain trailhead">~20 мин пешком до начала горной тропы</span></div>
+      </div>
+
+      <!-- SUMMIT: Jinba -->
+      <div class="tl-item summit reveal delay-2">
+        <div class="tl-dot"></div>
+        <div class="tl-time">10:15</div>
+        <div class="tl-title"><span data-ru="⛰️ Mt. Jinba — 857 м" data-en="⛰️ Mt. Jinba — 857m">⛰️ Mt. Jinba — 857 м</span></div>
+        <div class="tl-desc"><span data-ru="Высшая точка маршрута! Панорама 360°, знаменитая статуя белого коня. Чайный домик с удоном и соба." data-en="Highest point! 360° panorama, famous white horse statue. Tea house with udon and soba.">Высшая точка маршрута! Панорама 360°, знаменитая статуя белого коня. Чайный домик с удоном и соба.</span></div>
+        <div class="tl-badge" data-ru="👑 Высшая точка · 857 м" data-en="👑 Highest Point · 857m">👑 Высшая точка · 857 м</div>
+        <div class="tl-image scroll-zoom">
+          <img src="images/jinba.png" alt="Mt. Jinba" onerror="this.parentElement.style.display='none'">
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">10:45</div>
+        <div class="tl-title"><span data-ru="🚶 Переход к Myojingatake" data-en="🚶 Hike to Myojingatake">🚶 Переход к Myojingatake</span></div>
+        <div class="tl-desc"><span data-ru="Приятный спуск по хребту · ~30 мин" data-en="Pleasant ridge descent · ~30 min">Приятный спуск по хребту · ~30 мин</span></div>
+      </div>
+
+      <!-- SUMMIT: Kagenobu -->
+      <div class="tl-item summit reveal delay-2">
+        <div class="tl-dot"></div>
+        <div class="tl-time">11:30</div>
+        <div class="tl-title"><span data-ru="⛰️ Mt. Kagenobu — 727 м" data-en="⛰️ Mt. Kagenobu — 727m">⛰️ Mt. Kagenobu — 727 м</span></div>
+        <div class="tl-desc"><span data-ru="Тихая вершина в лесу. Небольшая поляна для отдыха." data-en="Quiet forested summit. Small clearing to rest.">Тихая вершина в лесу. Небольшая поляна для отдыха.</span></div>
+      </div>
+
+      <!-- SUMMIT: Shiroyama -->
+      <div class="tl-item summit reveal delay-2" style="position:relative">
+        <div class="tl-dot"></div>
+        <div class="tl-time">12:00</div>
+        <div class="tl-title"><span data-ru="⛰️ Kobotoke-Shiroyama — 670 м" data-en="⛰️ Kobotoke-Shiroyama — 670m">⛰️ Kobotoke-Shiroyama — 670 м</span></div>
+        <div class="tl-desc"><span data-ru="Популярное место для обеда! Чайный домик, тэмпура, наме-ко соба. Прекрасный вид на гору Фудзи в ясную погоду." data-en="Popular lunch spot! Tea house, tempura, nameko soba. Beautiful Mt. Fuji view on clear days.">Популярное место для обеда! Чайный домик, тэмпура, наме-ко соба. Прекрасный вид на гору Фудзи в ясную погоду.</span></div>
+        <div class="tl-badge" data-ru="🍜 Обед здесь!" data-en="🍜 Lunch Here!">🍜 Обед здесь!</div>
+        <div class="tl-image scroll-zoom">
+          <img src="images/shiroyama.png" alt="Shiroyama" onerror="this.parentElement.style.display='none'">
+        </div>
+        <!-- HIDDEN BOAR easter egg: barely visible, hover to discover! -->
+        <div class="boar boar-hidden" id="boarHidden1" style="bottom:-5px;right:10px;opacity:.06" title="">
+          <svg viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="28" cy="24" rx="20" ry="12" fill="#5a4a3a"/>
+            <ellipse cx="28" cy="24" rx="18" ry="10" fill="#6b5b4b"/>
+            <circle cx="12" cy="20" r="5" fill="#5a4a3a"/>
+            <circle cx="10" cy="18" r="1" fill="#222"/>
+            <ellipse cx="6" cy="20" rx="2" ry="1.5" fill="#c4956a"/>
+            <path d="M14 14 L12 10" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 14 L17 10" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/>
+            <rect x="18" y="32" width="3" height="6" rx="1" fill="#4a3a2a"/>
+            <rect x="30" y="32" width="3" height="6" rx="1" fill="#4a3a2a"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">12:45</div>
+        <div class="tl-title"><span data-ru="🚶 Переход к Mt. Takao" data-en="🚶 Hike to Mt. Takao">🚶 Переход к Mt. Takao</span></div>
+        <div class="tl-desc"><span data-ru="Самый длинный переход · ~2 часа по хребту" data-en="Longest stretch · ~2 hours along the ridge">Самый длинный переход · ~2 часа по хребту</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== AFTERNOON ==================== -->
+<div class="timeline-wrap">
+  <div class="ambient-orb orb-1" style="top:40%;right:-60px;background:rgba(212,168,83,.07)"></div>
+  <section class="section timeline-section" id="afternoon">
+    <div class="reveal">
+      <div class="section-label"><span data-ru="День" data-en="Afternoon">День</span></div>
+      <div class="section-title">
+        <span data-ru="Спуск<br><em>12:45 — 16:25</em>" data-en="The Descent<br><em>12:45 — 16:25</em>">Спуск<br><em>12:45 — 16:25</em></span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <!-- SUMMIT: Takao -->
+      <div class="tl-item summit reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">14:45</div>
+        <div class="tl-title"><span data-ru="⛰️ Mt. Takao — 599 м" data-en="⛰️ Mt. Takao — 599m">⛰️ Mt. Takao — 599 м</span></div>
+        <div class="tl-desc"><span data-ru="Финальная вершина! Самая популярная гора Японии — 3 млн посещений в год. Храм Yakuo-in, сувениры, мороженое." data-en="Final summit! Japan's most visited mountain — 3M visitors/year. Yakuo-in temple, souvenirs, ice cream.">Финальная вершина! Самая популярная гора Японии — 3 млн посещений в год. Храм Yakuo-in, сувениры, мороженое.</span></div>
+        <div class="tl-badge" data-ru="🏁 Финальная вершина!" data-en="🏁 Final Summit!">🏁 Финальная вершина!</div>
+        <div class="tl-image scroll-zoom">
+          <img src="images/takao.png" alt="Mt. Takao" onerror="this.parentElement.style.display='none'">
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">15:15</div>
+        <div class="tl-title"><span data-ru="⛩️ Храм Yakuo-in" data-en="⛩️ Yakuo-in Temple">⛩️ Храм Yakuo-in</span></div>
+        <div class="tl-desc"><span data-ru="Красивый буддийский храм. Тэнгу-статуи. Омикудзи (гадание) — развлечение!" data-en="Beautiful Buddhist temple. Tengu statues. Omikuji (fortune telling) — fun!">Красивый буддийский храм. Тэнгу-статуи. Омикудзи (гадание) — развлечение!</span></div>
+      </div>
+
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">15:40</div>
+        <div class="tl-title"><span data-ru="🐒 Monkey Park — 30 мин" data-en="🐒 Monkey Park — 30 min">🐒 Monkey Park — 30 мин</span></div>
+        <div class="tl-desc"><span data-ru="~80 диких японских макак! Вход &yen;420." data-en="~80 wild Japanese macaques! Entry &yen;420.">~80 диких японских макак! Вход &yen;420.</span></div>
+      </div>
+
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">16:25</div>
+        <div class="tl-title"><span data-ru="🚶 Спуск Trail #1" data-en="🚶 Descent Trail #1">🚶 Спуск Trail #1</span></div>
+        <div class="tl-desc"><span data-ru="Продолжение спуска до станции · ~40 мин" data-en="Continue descent to station · ~40 min">Продолжение спуска до станции · ~40 мин</span></div>
+      </div>
+    </div>
+
+    <!-- BOAR PEEKER: peeks from right side -->
+    <div class="boar boar-peeker" id="boarPeeker1" style="top:60%">
+      <svg viewBox="0 0 50 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="22" cy="20" rx="18" ry="11" fill="#6b5b4b"/>
+        <circle cx="8" cy="16" r="5" fill="#5a4a3a"/>
+        <ellipse cx="5" cy="15" rx="3" ry="2" fill="#8a7a6a"/>
+        <circle cx="6" cy="14" r="1.2" fill="#222"/>
+        <ellipse cx="2" cy="16" rx="2" ry="1.5" fill="#c4956a"/>
+        <path d="M10 10 L8 6" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 10 L13 6" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/>
+        <rect x="14" y="28" width="3" height="5" rx="1" fill="#4a3a2a"/>
+        <rect x="24" y="28" width="3" height="5" rx="1" fill="#4a3a2a"/>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== MONKEY PARK ==================== -->
+<section class="monkey-section" id="monkey">
+  <div class="ambient-orb" style="width:350px;height:350px;background:rgba(212,168,83,.06);top:-80px;right:-100px"></div>
+  <div class="monkey-inner">
+    <div class="reveal">
+      <div class="section-label"><span data-ru="Остановка" data-en="Pit Stop">Остановка</span></div>
+      <div class="section-title">
+        <span data-ru="Monkey Park<br><em>на горе Takao</em>" data-en="Monkey Park<br><em>on Mt. Takao</em>">Monkey Park<br><em>на горе Takao</em></span>
+      </div>
+    </div>
+    <div class="monkey-grid">
+      <div class="monkey-image reveal-left scroll-zoom">
+        <img src="images/monkey.png" alt="Monkey Park" onerror="this.style.display='none'">
+      </div>
+      <div class="monkey-info reveal-right">
+        <p style="font-size:16px;color:var(--text-dim);line-height:1.8;margin-bottom:24px">
+          <span data-ru="Около 80 диких японских макак живут на горе. Можно наблюдать за ними в естественной среде — они свободно гуляют по территории парка." data-en="About 80 wild Japanese macaques live on the mountain. You can observe them in their natural habitat — they roam freely around the park.">Около 80 диких японских макак живут на горе. Можно наблюдать за ними в естественной среде — они свободно гуляют по территории парка.</span>
+        </p>
+        <div class="monkey-card">
+          <div class="monkey-detail">
+            <div class="monkey-detail-icon">🎟️</div>
+            <div class="monkey-detail-text"><strong data-ru="Вход:" data-en="Entry:">Вход:</strong> &yen;420</div>
+          </div>
+          <div class="monkey-detail">
+            <div class="monkey-detail-icon">🕐</div>
+            <div class="monkey-detail-text"><strong data-ru="Время:" data-en="Hours:">Время:</strong> 9:30 — 16:00</div>
+          </div>
+          <div class="monkey-detail">
+            <div class="monkey-detail-icon">⏱️</div>
+            <div class="monkey-detail-text"><strong data-ru="Визит:" data-en="Visit:">Визит:</strong> ~30 <span data-ru="мин" data-en="min">мин</span></div>
+          </div>
+          <div class="monkey-detail">
+            <div class="monkey-detail-icon">📍</div>
+            <div class="monkey-detail-text"><span data-ru="По пути спуска с Mt. Takao" data-en="On the descent from Mt. Takao">По пути спуска с Mt. Takao</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOAR RUNNER 2: runs across monkey section -->
+  <div class="boar boar-runner" id="boarRunner2" style="bottom:30px">
+    <svg viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="28" cy="24" rx="20" ry="12" fill="#5a4a3a"/>
+      <ellipse cx="28" cy="24" rx="18" ry="10" fill="#6b5b4b"/>
+      <circle cx="12" cy="20" r="5" fill="#5a4a3a"/>
+      <ellipse cx="9" cy="19" rx="3" ry="2" fill="#8a7a6a"/>
+      <circle cx="10" cy="18" r="1" fill="#222"/>
+      <ellipse cx="6" cy="20" rx="2" ry="1.5" fill="#c4956a"/>
+      <path d="M14 14 L12 10" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M16 14 L17 10" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="48" cy="24" rx="3" ry="1" fill="#5a4a3a"/>
+      <line x1="48" y1="24" x2="52" y2="22" stroke="#5a4a3a" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- baby boar following! -->
+      <ellipse cx="55" cy="28" rx="8" ry="5" fill="#7a6a5a"/>
+      <circle cx="50" cy="26" r="2.5" fill="#6a5a4a"/>
+      <circle cx="49" cy="25" r=".7" fill="#222"/>
+      <rect x="52" y="31" width="2" height="3" rx="1" fill="#4a3a2a"/>
+      <rect x="56" y="31" width="2" height="3" rx="1" fill="#4a3a2a"/>
+      <rect x="18" y="32" width="3" height="6" rx="1" fill="#4a3a2a"/>
+      <rect x="30" y="32" width="3" height="6" rx="1" fill="#4a3a2a"/>
+      <rect x="24" y="33" width="3" height="5" rx="1" fill="#4a3a2a"/>
+      <rect x="36" y="33" width="3" height="5" rx="1" fill="#4a3a2a"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ==================== TIPS ==================== -->
+<div class="tips-wrap">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <section class="section" id="tips">
+    <div class="reveal">
+      <div class="section-label"><span data-ru="Советы" data-en="Tips">Советы</span></div>
+      <div class="section-title">
+        <span data-ru="Полезное<br><em>перед походом</em>" data-en="Useful Info<br><em>Before the Hike</em>">Полезное<br><em>перед походом</em></span>
+      </div>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card reveal delay-1 glow-border">
+        <div class="tip-icon">💴</div>
+        <div class="tip-title" data-ru="Наличные" data-en="Cash">Наличные</div>
+        <div class="tip-text"><span data-ru="Чайные домики на горе не принимают карты. Возьмите &yen;3 000–5 000 наличными." data-en="Tea houses on the mountain don't accept cards. Bring &yen;3,000–5,000 in cash.">Чайные домики на горе не принимают карты. Возьмите &yen;3 000–5 000 наличными.</span></div>
+      </div>
+      <div class="tip-card reveal delay-2 glow-border">
+        <div class="tip-icon">💧</div>
+        <div class="tip-title" data-ru="Вода" data-en="Water">Вода</div>
+        <div class="tip-text"><span data-ru="Минимум 1.5 л с собой. Автоматы есть только на Mt. Takao. На хребте воды нет!" data-en="Minimum 1.5L with you. Vending machines only on Mt. Takao. No water on the ridge!">Минимум 1.5 л с собой. Автоматы есть только на Mt. Takao. На хребте воды нет!</span></div>
+      </div>
+      <div class="tip-card reveal delay-3 glow-border">
+        <div class="tip-icon">👟</div>
+        <div class="tip-title" data-ru="Обувь" data-en="Footwear">Обувь</div>
+        <div class="tip-text"><span data-ru="Треккинговая обувь или обувь, которую не жалко. Тропа местами каменистая и крутая, особенно подъём на Jinba." data-en="Trekking shoes or shoes you don't mind getting dirty. Trail is rocky and steep in places, especially the Jinba ascent.">Треккинговая обувь или обувь, которую не жалко. Тропа местами каменистая и крутая, особенно подъём на Jinba.</span></div>
+      </div>
+      <div class="tip-card reveal delay-4 glow-border" style="position:relative">
+        <div class="tip-icon">🧴</div>
+        <div class="tip-title" data-ru="Санскрин" data-en="Sunscreen">Санскрин</div>
+        <div class="tip-text"><span data-ru="Хребет открытый — солнце жарит. Берите санскрин и головной убор." data-en="The ridge is exposed — the sun is intense. Bring sunscreen and a hat.">Хребет открытый — солнце жарит. Берите санскрин и головной убор.</span></div>
+        <!-- HIDDEN BOAR #2 in sunscreen card corner -->
+        <div class="boar boar-hidden" id="boarHidden2" style="bottom:8px;right:8px;opacity:.05">
+          <svg viewBox="0 0 60 40" fill="none"><ellipse cx="28" cy="24" rx="20" ry="12" fill="#5a4a3a"/><circle cx="12" cy="20" r="5" fill="#5a4a3a"/><circle cx="10" cy="18" r="1" fill="#222"/><ellipse cx="6" cy="20" rx="2" ry="1.5" fill="#c4956a"/><path d="M14 14 L12 10M16 14 L17 10" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/><rect x="18" y="32" width="3" height="6" rx="1" fill="#4a3a2a"/><rect x="30" y="32" width="3" height="6" rx="1" fill="#4a3a2a"/></svg>
+        </div>
+      </div>
+      <div class="tip-card reveal delay-5 glow-border">
+        <div class="tip-icon">🍙</div>
+        <div class="tip-title" data-ru="Еда" data-en="Food">Еда</div>
+        <div class="tip-text"><span data-ru="Купите онигири в конбини утром. На Shiroyama и Jinba есть чайные домики с горячей едой." data-en="Buy onigiri at a konbini in the morning. Tea houses with hot food on Shiroyama and Jinba.">Купите онигири в конбини утром. На Shiroyama и Jinba есть чайные домики с горячей едой.</span></div>
+      </div>
+      <div class="tip-card reveal delay-6 glow-border">
+        <div class="tip-icon">♨️</div>
+        <div class="tip-title" data-ru="Онсен" data-en="Onsen">Онсен</div>
+        <div class="tip-text"><span data-ru="Gokuraku-yu прямо у станции Takaosanguchi. &yen;1 100 — горячая ванна после 22 км!" data-en="Gokuraku-yu right at Takaosanguchi station. &yen;1,100 — hot bath after 22 km!">Gokuraku-yu прямо у станции Takaosanguchi. &yen;1 100 — горячая ванна после 22 км!</span></div>
+      </div>
+      <div class="tip-card reveal delay-6 glow-border">
+        <div class="tip-icon">🧥</div>
+        <div class="tip-title" data-ru="Ветровка" data-en="Windbreaker">Ветровка</div>
+        <div class="tip-text"><span data-ru="На хребте может дуть сильный ветер — какое-то время будет неприятно без ветровки. Возьмите с собой лёгкую куртку." data-en="It can be windy along the ridge — a lightweight windbreaker will keep you comfortable.">На хребте может дуть сильный ветер — какое-то время будет неприятно без ветровки. Возьмите с собой лёгкую куртку.</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== FINISH ==================== -->
+<section class="finish-section" id="finish">
+  <div class="ambient-orb" style="width:300px;height:300px;background:rgba(212,168,83,.05);bottom:-80px;left:50%;transform:translateX(-50%)"></div>
+  <div class="finish-inner">
+    <div class="reveal">
+      <div class="section-label"><span data-ru="Финиш" data-en="Finish">Финиш</span></div>
+      <div class="section-title">
+        <span data-ru="Конец маршрута<br><em>и дорога домой</em>" data-en="End of Trail<br><em>& Way Home</em>">Конец маршрута<br><em>и дорога домой</em></span>
+      </div>
+    </div>
+
+    <div class="timeline finish-timeline">
+      <div class="tl-item reveal delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">16:25</div>
+        <div class="tl-title"><span data-ru="🚶 Продолжение спуска" data-en="🚶 Continue Descent">🚶 Продолжение спуска</span></div>
+        <div class="tl-desc"><span data-ru="Trail #1 до станции · ~40 мин" data-en="Trail #1 to station · ~40 min">Trail #1 до станции · ~40 мин</span></div>
+      </div>
+      <div class="tl-item reveal delay-2">
+        <div class="tl-dot"></div>
+        <div class="tl-time">17:05</div>
+        <div class="tl-title"><span data-ru="🚉 Takaosanguchi Station" data-en="🚉 Takaosanguchi Station">🚉 Takaosanguchi Station</span></div>
+        <div class="tl-desc"><span data-ru="Приходим на станцию" data-en="Arrive at station">Приходим на станцию</span></div>
+      </div>
+      <div class="tl-item reveal delay-3">
+        <div class="tl-dot"></div>
+        <div class="tl-time">17:05</div>
+        <div class="tl-title"><span data-ru="♨️ Онсен Gokuraku-yu" data-en="♨️ Onsen Gokuraku-yu">♨️ Онсен Gokuraku-yu</span></div>
+        <div class="tl-desc"><span data-ru="&yen;1 100 · Прямо у станции · Горячая ванна после 22 км — кайф" data-en="&yen;1,100 · Right at station · Hot bath after 22 km — bliss">&yen;1 100 · Прямо у станции · Горячая ванна после 22 км — кайф</span></div>
+        <div class="onsen-card">
+          <div class="onsen-icon">♨️</div>
+          <div class="onsen-info">
+            <h4 data-ru="Рекомендуем!" data-en="Recommended!">Рекомендуем!</h4>
+            <p><span data-ru="Gokuraku-yu — горячие источники в 1 минуте от станции. Полотенца можно арендовать." data-en="Gokuraku-yu — hot springs 1 min from station. Towels available for rent.">Gokuraku-yu — горячие источники в 1 минуте от станции. Полотенца можно арендовать.</span></p>
+          </div>
+        </div>
+        <div class="onsen-image scroll-zoom">
+          <img src="images/onsen.png" alt="Onsen Gokuraku-yu">
+          <div class="onsen-image-overlay"></div>
+        </div>
+      </div>
+      <div class="tl-item reveal delay-4">
+        <div class="tl-dot"></div>
+        <div class="tl-time">18:00</div>
+        <div class="tl-title">🚃 Keio Express → Shinjuku</div>
+        <div class="tl-desc">~50 <span data-ru="мин" data-en="min">мин</span> · &yen;390 · <span data-ru="Поезда каждые 10–15 мин" data-en="Trains every 10–15 min">Поезда каждые 10–15 мин</span></div>
+      </div>
+      <div class="tl-item reveal delay-5">
+        <div class="tl-dot"></div>
+        <div class="tl-time">~19:00</div>
+        <div class="tl-title"><span data-ru="🍺 Shinjuku — ужин!" data-en="🍺 Shinjuku — Dinner!">🍺 Shinjuku — ужин!</span></div>
+        <div class="tl-desc"><span data-ru="Заслуженные пиво и еда после похода" data-en="Well-deserved beer and food after the hike">Заслуженные пиво и еда после похода</span></div>
+      </div>
+    </div>
+
+    <!-- Last Train -->
+    <div class="last-train reveal-scale">
+      <div class="lt-label" data-ru="Последний поезд с Takaosanguchi" data-en="Last Train from Takaosanguchi">Последний поезд с Takaosanguchi</div>
+      <div class="lt-time">23:07</div>
+      <div class="lt-sub"><span data-ru="Keio Line → Shinjuku · прибытие ~00:12 · &yen;430" data-en="Keio Line → Shinjuku · arrival ~00:12 · &yen;430">Keio Line → Shinjuku · прибытие ~00:12 · &yen;430</span></div>
+    </div>
+
+    <!-- Finale -->
+    <div class="finale reveal">
+      <div class="finale-icon">🏔️</div>
+      <div class="finale-title" data-ru="Хорошего похода!" data-en="Have a Great Hike!">Хорошего похода!</div>
+      <div class="finale-sub"><span data-ru="Jinba → Takao · Суббота" data-en="Jinba → Takao · Saturday">Jinba → Takao · Суббота</span></div>
+      <div class="finale-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p><span data-ru="Mt. Jinba → Mt. Takao Trail Guide" data-en="Mt. Jinba → Mt. Takao Trail Guide">Mt. Jinba → Mt. Takao Trail Guide</span></p>
+</footer>
+
+<script>
+/* ========== LOADER ========== */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2200);
+});
+
+/* ========== PARTICLES (hero) ========== */
+(function createParticles() {
+  const container = document.getElementById('particles');
+  const count = window.innerWidth < 768 ? 15 : 30;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
+    container.appendChild(p);
+  }
+})();
+
+/* ========== FLOATING LEAVES ========== */
+(function createLeaves() {
+  if (window.innerWidth < 768) return;
+  const container = document.getElementById('leavesContainer');
+  const leafColors = ['#2d6a3e','#3a8a4e','#4a7c2f','#5a9a3f','#d4a853'];
+  for (let i = 0; i < 12; i++) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    const size = 8 + Math.random() * 16;
+    leaf.style.width = size + 'px';
+    leaf.style.height = size + 'px';
+    leaf.style.left = Math.random() * 100 + '%';
+    leaf.style.animationDuration = (15 + Math.random() * 25) + 's';
+    leaf.style.animationDelay = Math.random() * 20 + 's';
+    const color = leafColors[Math.floor(Math.random() * leafColors.length)];
+    leaf.innerHTML = `<svg viewBox="0 0 20 20"><path d="M10 2 C6 6 2 10 4 16 C6 18 10 18 10 18 C10 18 14 18 16 16 C18 10 14 6 10 2Z" fill="${color}" opacity=".6"/><line x1="10" y1="4" x2="10" y2="16" stroke="${color}" stroke-width=".5" opacity=".4"/></svg>`;
+    container.appendChild(leaf);
+  }
+})();
+
+/* ========== PARALLAX HERO ========== */
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      const scrollY = window.scrollY;
+      const heroImg = document.querySelector('.hero-bg-image');
+      if (heroImg) heroImg.style.transform = `translateY(${scrollY * 0.3}px)`;
+      ticking = false;
+    });
+    ticking = true;
+  }
+});
+
+/* ========== SCROLL REVEAL ========== */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+  revealObserver.observe(el);
+});
+
+/* ========== ELEVATION ANIMATION ========== */
+const elevObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const card = entry.target;
+      card.querySelector('.elevation-path').classList.add('animate');
+      card.querySelector('.elevation-fill').classList.add('animate');
+      card.querySelectorAll('.elevation-dot').forEach((dot, i) => {
+        setTimeout(() => dot.classList.add('animate'), 600 + i * 400);
+      });
+      card.querySelectorAll('.elevation-label, .elevation-summit-label').forEach((lbl, i) => {
+        setTimeout(() => lbl.classList.add('animate'), 800 + i * 300);
+      });
+      elevObserver.unobserve(card);
+    }
+  });
+}, { threshold: 0.2 });
+
+const elevCard = document.getElementById('elevationCard');
+if (elevCard) elevObserver.observe(elevCard);
+
+/* ========== NAV DOTS ========== */
+const sections = ['hero','route','transport','morning','afternoon','monkey','tips','finish'];
+const dots = document.querySelectorAll('.nav-dot');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      dots.forEach(d => d.classList.remove('active'));
+      const dot = document.querySelector(`.nav-dot[data-section="${entry.target.id}"]`);
+      if (dot) dot.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) sectionObserver.observe(el);
+});
+
+function scrollToSection(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ========== LANGUAGE TOGGLE ========== */
+let currentLang = 'ru';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('[data-ru][data-en]').forEach(el => {
+    const text = el.getAttribute(`data-${lang}`);
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = text;
+    } else {
+      el.innerHTML = text;
+    }
+  });
+}
+
+/* ========== 3D TILT ON CARDS (FIXED: no inner element glitch) ========== */
+if (window.innerWidth > 768) {
+  document.querySelectorAll('.card-3d').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateY(0) rotateX(0)';
+      card.style.transition = 'transform .5s ease';
+    });
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform .1s ease-out';
+    });
+  });
+}
+
+/* ========== BOAR EASTER EGGS ========== */
+// Boar Runner: triggered once when section scrolls into view
+function triggerBoarRun(boarId) {
+  const boar = document.getElementById(boarId);
+  if (!boar || boar.dataset.ran) return;
+  boar.dataset.ran = 'true';
+  boar.classList.add('run');
+  setTimeout(() => {
+    boar.classList.remove('run');
+    boar.style.opacity = '0';
+  }, 3200);
+}
+
+// Boar Peeker: peeks when section is in view, hides when out
+function setupBoarPeeker(boarId, sectionId) {
+  const boar = document.getElementById(boarId);
+  const section = document.getElementById(sectionId);
+  if (!boar || !section) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          boar.classList.add('peek');
+          boar.classList.remove('hide');
+        }, 1500);
+        setTimeout(() => {
+          boar.classList.remove('peek');
+          boar.classList.add('hide');
+        }, 4000);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  observer.observe(section);
+}
+
+// Hidden boars: clickable easter eggs
+document.querySelectorAll('.boar-hidden').forEach(boar => {
+  boar.addEventListener('click', () => {
+    boar.classList.add('found');
+    boar.style.opacity = '1';
+  });
+  boar.addEventListener('mouseenter', () => {
+    if (!boar.classList.contains('found')) {
+      boar.style.opacity = '.4';
+    }
+  });
+  boar.addEventListener('mouseleave', () => {
+    if (!boar.classList.contains('found')) {
+      boar.style.opacity = boar.style.getPropertyValue('opacity') === '1' ? '1' : '.06';
+    }
+  });
+});
+
+// Setup boar triggers
+const boarRunner1Observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      setTimeout(() => triggerBoarRun('boarRunner1'), 800);
+      boarRunner1Observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const transportEl = document.getElementById('transport');
+if (transportEl) boarRunner1Observer.observe(transportEl);
+
+const boarRunner2Observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      setTimeout(() => triggerBoarRun('boarRunner2'), 1200);
+      boarRunner2Observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const monkeyEl = document.getElementById('monkey');
+if (monkeyEl) boarRunner2Observer.observe(monkeyEl);
+
+setupBoarPeeker('boarPeeker1', 'afternoon');
+
+/* ========== MOBILE SCROLL ZOOM ON IMAGES ========== */
+if (window.innerWidth <= 768) {
+  const zoomEls = document.querySelectorAll('.scroll-zoom');
+  let zt = false;
+  window.addEventListener('scroll', () => {
+    if (!zt) {
+      requestAnimationFrame(() => {
+        zoomEls.forEach(el => {
+          const img = el.querySelector('img');
+          if (!img) return;
+          const rect = el.getBoundingClientRect();
+          const vh = window.innerHeight;
+          // Element center position relative to viewport center
+          const center = rect.top + rect.height / 2;
+          const viewCenter = vh / 2;
+          // Progress: 0 = element at center of viewport, 1 = fully off screen
+          const dist = Math.abs(center - viewCenter) / (vh * 0.8);
+          const clamped = Math.min(Math.max(dist, 0), 1);
+          // Scale: 1.0 at center of view, 1.15 when far away
+          const scale = 1 + clamped * 0.15;
+          img.style.transform = `scale(${scale})`;
+        });
+        zt = false;
+      });
+      zt = true;
+    }
+  });
+}
+</script>
+</body>
+</html>
